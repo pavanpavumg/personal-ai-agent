@@ -1,0 +1,1 @@
+export default function ChatMessage({message}){const user=message.role==='user';return <div className={`msg ${user?'user':''}`}><div className="bubble"><small>{user?'You':'Assistant'}</small><p>{message.content}</p></div></div>}

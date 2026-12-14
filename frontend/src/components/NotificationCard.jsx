@@ -1,0 +1,1 @@
+export default function NotificationCard({task}){return <div className="alert"><b>⚡ Proactive alert · {task.priority}</b><h3>{task.title}</h3><p>{task.description}</p><small>{task.deadline||'No deadline'} · {task.sender}</small></div>}

@@ -1,0 +1,4 @@
+const BASE=import.meta.env.VITE_API_BASE||'http://localhost:8000';
+async function req(path,options={}){const r=await fetch(BASE+path,{headers:{'Content-Type':'application/json',...(options.headers||{})},...options});if(!r.ok)throw new Error(await r.text());return r.json();}
+export const api={chat:m=>req('/api/chat',{method:'POST',body:JSON.stringify({message:m})}),messages:()=>req('/api/chat/messages'),tasks:()=>req('/api/tasks'),update:(id,status)=>req(`/api/tasks/${id}`,{method:'PATCH',body:JSON.stringify({status})}),auth:()=>req('/auth/status'),mcp:()=>req('/api/email/mcp/status')};
+export function notifications(onData,onState){const ws=new WebSocket(BASE.replace(/^http/,'ws')+'/ws/notifications');ws.onopen=()=>onState('connected');ws.onclose=()=>onState('disconnected');ws.onerror=()=>onState('error');ws.onmessage=e=>{try{onData(JSON.parse(e.data))}catch{}};return ws;}
