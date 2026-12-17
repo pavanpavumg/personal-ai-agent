@@ -1,4 +1,4 @@
-# GoTec.AI — Proactive Personal AI Assistant
+# My pav Personal AI Assistant
 
 React + FastAPI starter project for the GoTec.AI technical assignment.
 
